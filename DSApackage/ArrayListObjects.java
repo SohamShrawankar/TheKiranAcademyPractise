@@ -55,11 +55,11 @@ public class Employee {
     }
 
     public static void main(String[] args){
-       Employee e1 = new Employee(101 , "Soham" , "Developer" , 50000);
-       Employee e2 = new Employee(102 , "Advait" , "Tester" , 40000);
-       Employee e3 = new Employee(103 , "Aryan" , "Developer" , 45000);
-       Employee e4 = new Employee(104 , "Raghav" , "Tester" , 60000);
-       Employee e5 = new Employee(105 , "Tauhid" , "Developer" , 70000);
+       Employee e1 = new Employee(101 , "Soham" , "Developer" , 10000);
+       Employee e2 = new Employee(102 , "Advait" , "Tester" , 20000);
+       Employee e3 = new Employee(103 , "Aryan" , "Developer" , 30000);
+       Employee e4 = new Employee(104 , "Raghav" , "Tester" , 40000);
+       Employee e5 = new Employee(105 , "Tauhid" , "Developer" , 50000);
 
        ArrayList<Employee> arr = new ArrayList<>();
 
@@ -72,6 +72,30 @@ public class Employee {
        //Printing all the employees
         for(Employee e: arr){
             System.out.println("Employee id: " + e.getEmp_id() + " ,Name: " + e.getName() + " ,Role: " + e.getRole() + " ,Salary: " + e.getSalary());
+        }
+       //Employees with role as tester
+        for(Employee e: arr){
+            if(e.getRole().equals("Tester")){
+                System.out.println(e) ;
+            }
+        }
+      // Employees with salary greater than 20k
+        for(Employee e: arr){
+            if(e.getSalary() > 20000){
+                System.out.println(e) ;
+            }
+        }
+        //Salary increment
+
+        for (Employee e : arr) {
+            if (e.getSalary() < 10000) {
+                e.setSalary(e.getSalary() * 1.10);
+            } else if (e.getSalary() <= 20000) {
+                e.setSalary(e.getSalary() * 1.15);
+            } else {
+                e.setSalary(e.getSalary() * 1.20);
+            }
+            System.out.println(e) ;
         }
 
     }
